@@ -15,8 +15,10 @@ export async function GET(request: NextRequest) {
         success: true,
         message: 'Successfully authenticated with Epic FHIR',
         tokenLength: token.length,
-        // Don't return the actual token in production - this is just for testing
-        tokenPreview: token.substring(0, 20) + '...'
+        // WARNING: token is returned only for debugging/manual testing.
+        // Do NOT expose this in production UIs.
+        tokenPreview: token.substring(0, 20) + '...',
+        token,
       },
       { status: 200 }
     );

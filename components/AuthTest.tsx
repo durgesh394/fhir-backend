@@ -7,6 +7,7 @@ export default function AuthTest() {
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<AuthResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [showToken, setShowToken] = useState(false);
 
   const testAuth = async () => {
     setLoading(true);
@@ -58,6 +59,31 @@ export default function AuthTest() {
             <p className="text-sm text-green-700 dark:text-green-300">
               Token length: {result.tokenLength} characters
             </p>
+          )}
+
+          {result.token && (
+            <div className="mt-3 space-y-2">
+              <button
+                type="button"
+                onClick={() => setShowToken((prev) => !prev)}
+                className="text-sm px-3 py-1 rounded-md border border-zinc-300 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-800 dark:text-zinc-100"
+              >
+                {showToken ? 'Hide full token' : 'Show full token'}
+              </button>
+
+              {showToken && (
+                <div className="mt-2">
+                  <label className="block text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-1">
+                    Access Token (keep secret)
+                  </label>
+                  <textarea
+                    readOnly
+                    value={result.token}
+                    className="w-full h-32 text-xs font-mono p-2 border border-zinc-300 dark:border-zinc-700 rounded-md bg-zinc-50 dark:bg-zinc-900 text-zinc-800 dark:text-zinc-100"
+                  />
+                </div>
+              )}
+            </div>
           )}
         </div>
       )}

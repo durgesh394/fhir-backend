@@ -4,6 +4,7 @@ export interface AuthResponse {
   message: string;
   tokenLength?: number;
   tokenPreview?: string;
+  token?: string; // full access token (for debugging / manual calls)
   error?: string;
 }
 
