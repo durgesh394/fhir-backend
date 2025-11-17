@@ -8,6 +8,7 @@ export interface EpicConfig {
   scope?: string;
   privateKey?: string; // Optional - for JWT-based authentication
   authMethod?: 'basic' | 'form' | 'jwt' | 'auto'; // Optional - authentication method
+  jwtKid?: string; // Optional - key id for JWT / JWKS
 }
 
 export const getEpicConfig = (): EpicConfig => {
@@ -20,6 +21,7 @@ export const getEpicConfig = (): EpicConfig => {
     scope: process.env.EPIC_SCOPE || 'patient/*.read user/*.read',
     privateKey: process.env.EPIC_PRIVATE_KEY, // Optional - for JWT auth
     authMethod: (process.env.EPIC_AUTH_METHOD as any) || 'auto', // Optional - auth method preference
+    jwtKid: process.env.EPIC_JWT_KID || process.env.JWKS_KID || 'epic-key-1',
   };
 };
 
